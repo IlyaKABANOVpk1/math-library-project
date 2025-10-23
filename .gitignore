@@ -1,0 +1,24 @@
+# Служебные файлы Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Папки с компиляцией
+bin/
+obj/
+Debug/
+Release/
+
+# Пакеты NuGet
+packages/
+*.nupkg
+
+# Кэш и логи
+*.cache
+*.log
+
+# Конфигурации IDE
+.idea/
+.vscode/
