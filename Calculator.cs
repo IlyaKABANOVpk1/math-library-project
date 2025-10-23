@@ -43,7 +43,7 @@ namespace MathLibrary
             }
             return true;
         }
-
+        //cтепень
         public static double Power(double number, double power)
         {
             double n = Math.Pow(number, power);
