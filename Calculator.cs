@@ -164,6 +164,73 @@ namespace MathLibrary
             }
         }
 
+        public static double CalculateCircleArea(double radius)
+        {
+            if (radius < 0)
+                throw new ArgumentException("Радиус не может быть отрицательным", nameof(radius));
+
+            if (double.IsNaN(radius) || double.IsInfinity(radius))
+                throw new ArgumentException("Некорректное значение радиуса", nameof(radius));
+
+            return Math.PI * radius * radius;
+        }
+
+        // Конвертация температур
+        public static double CelsiusToFahrenheit(double celsius)
+        {
+            if (double.IsNaN(celsius) || double.IsInfinity(celsius))
+                throw new ArgumentException("Некорректное значение температуры", nameof(celsius));
+
+            return (celsius * 9 / 5) + 32;
+        }
+
+        public static double FahrenheitToCelsius(double fahrenheit)
+        {
+            if (double.IsNaN(fahrenheit) || double.IsInfinity(fahrenheit))
+                throw new ArgumentException("Некорректное значение температуры", nameof(fahrenheit));
+
+            return (fahrenheit - 32) * 5 / 9;
+        }
+
+        public static double CelsiusToKelvin(double celsius)
+        {
+            if (double.IsNaN(celsius) || double.IsInfinity(celsius))
+                throw new ArgumentException("Некорректное значение температуры", nameof(celsius));
+
+            if (celsius < -273.15)
+                throw new ArgumentException("Температура не может быть ниже абсолютного нуля (-273.15°C)", nameof(celsius));
+
+            return celsius + 273.15;
+        }
+
+        public static double KelvinToCelsius(double kelvin)
+        {
+            if (double.IsNaN(kelvin) || double.IsInfinity(kelvin))
+                throw new ArgumentException("Некорректное значение температуры", nameof(kelvin));
+
+            if (kelvin < 0)
+                throw new ArgumentException("Температура в Кельвинах не может быть отрицательной", nameof(kelvin));
+
+            return kelvin - 273.15;
+        }
+
+        // Расчет гипотенузы
+        public static double CalculateHypotenuse(double a, double b)
+        {
+            if (a <= 0 || b <= 0)
+                throw new ArgumentException("Длины катетов должны быть положительными", nameof(a));
+
+            if (double.IsNaN(a) || double.IsNaN(b) || double.IsInfinity(a) || double.IsInfinity(b))
+                throw new ArgumentException("Некорректные значения длин катетов", nameof(a));
+
+            // Проверка на переполнение
+            double sumOfSquares = a * a + b * b;
+            if (double.IsInfinity(sumOfSquares))
+                throw new OverflowException("Слишком большие значения для вычисления гипотенузы");
+
+            return Math.Sqrt(sumOfSquares);
+        }
+
 
 
     }
